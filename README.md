@@ -7,6 +7,7 @@ This lab builds on [Red Hat's official sealing example](https://github.com/redha
 - a ComposeFS/fs-verity digest embedded in the UKI
 
 In this example we build our Image Mode image from a RHEL 10 host and deploy it from a Fedora workstation with [bcvk](https://github.com/bootc-dev/bcvk/tree/main) and libvirt.
+There is also a Github workflow to build out the OS image if you do not have a RHEL machine to build. You can find it here: [Github](https://github.com/bcracknell-rh/Sealed-Image-Demo-Build).
 ## What the lab proves
 
 Secure Boot verifies the signed systemd-boot binary and UKI. The UKI contains the ComposeFS digest for the immutable operating-system tree; ComposeFS then uses fs-verity to validate the files it serves. In an extension activity we can prove a UKI signed by a different `db` key is rejected by the VM firmware before the OS starts.
